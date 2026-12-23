@@ -1,17 +1,17 @@
 const people = {
   graylee: {
-    branch: "Kelly line · documented in oral history",
-    name: "Graylee Kelly",
-    meta: "Farmer · Klondike Road near Lithonia, Georgia",
-    story: "Ella remembered her father as a farmer who raised ten children with Ari Dini Abbott Kelly. During the Depression he arranged credit for school tuition and helped Ella secure the loan that made summer college possible.",
-    status: "Sourced · 3 archive chapters"
+    branch: "Kelley / Kelly line · headstone, obituary and oral history",
+    name: "Grady Lee Kelley (Graylee Kelly)",
+    meta: "October 9, 1891 – October 10, 1968 · Lithonia, Georgia",
+    story: "Ella’s oral transcript spells his name Graylee Kelly; his headstone at Philadelphia Baptist Church Cemetery (#87674128) and Ella’s 2006 Rockdale Citizen obituary record Grady Lee Kelley. Son of Jesse W. Kelley (1852–1926) and Ella E. Garrett (1858–1932), he raised ten children with Orrie Adeline Abbott Kelley.",
+    status: "Corroborated · spelling variant preserved"
   },
   ari: {
-    branch: "Abbott / Kelly line · documented in oral history",
-    name: "Ari Dini Abbott Kelly",
-    meta: "Mother of ten · died at age 52",
-    story: "Ella called her mother an angel. During the Depression, Ari’s collard patch fed neighbors who had little or nothing. Near the end of her life, she asked Ella and Theron to come home and see the three youngest children through school.",
-    status: "Sourced · oral history"
+    branch: "Abbott / Kelley line · headstone, obituary and oral history",
+    name: "Orrie Adeline Abbott Kelley (Ari Dini)",
+    meta: "January 17, 1893 – February 14, 1945 · died at age 52",
+    story: "Ella’s oral transcript reads Ari Dini Abbott Kelly; her headstone at Philadelphia Baptist Church Cemetery (#87674277) and Ella’s 2006 obituary record Orrie Adeline Abbott Kelley, daughter of Emery Sylvanus Abbott and Vassie Goddard. Her death on February 14, 1945 explains Ella and Theron’s 1945 return from Montgomery.",
+    status: "Corroborated · spelling variant preserved"
   },
   ella: {
     branch: "Kelly → Owen · primary narrator",
@@ -19,6 +19,34 @@ const people = {
     meta: "December 7, 1914 – September 25, 2006",
     story: "Her daughter Marie wrote Ella Vasti Kelley. The memorial spells her maiden name Kelly. In her recording Ella tells the story of teaching, raising three children, caring for her siblings and helping to build a church.",
     status: "Family testimony · Kelly / Kelley"
+  },
+  newsom: {
+    branch: "Owen line · Theron’s father",
+    name: "Newsom Franklin Owen",
+    meta: "February 2, 1880 – June 24, 1981 · lived to 101",
+    story: "Recorded as N. F. Owen, age 70, widowed, living next door to Theron in the 1950 Lithonia census with daughter Myrtice and son-in-law Byron Bullard. Son of Glenn Howard Owen (1849–1903) and Melissa Elizabeth Sims, connecting into five consecutive recorded Owen wills back to Richard Owen (d. 1756, Halifax County, Virginia).",
+    status: "1950 census, Find a Grave #206375283 and will chain"
+  },
+  eunice: {
+    branch: "Leftwich / Owen line · Theron’s mother",
+    name: "Eunice Pearl Leftwich Owen",
+    meta: "July 13, 1885/86 – July 19, 1927 · Georgia",
+    story: "Married Newsom Franklin Owen and died on July 19, 1927, the exact day her youngest daughter Eunice P. Owen(s) was born, corroborating Ella’s memory that Theron’s mother died leaving many children. Her birth year conflicts by one year between her headstone (1885) and FamilySearch (1886).",
+    status: "FamilySearch 9JD7-V47 & GZGX-J7B · birth year conflict"
+  },
+  "charlie-nix": {
+    branch: "Nix line · Conyers, Rockdale County",
+    name: "Charles “Charlie” Nix",
+    meta: "August 26, 1879 – April 25, 1950 · Smyrna Presbyterian Campground Cemetery",
+    story: "Born in McDonough, Henry County, son of Jesse Rich Nix (1851–1906) and Henrietta Askew (1853–1926), and grandson of Baptist minister Rev. James Nix (1804–1881). Father of Lt. James Charles Nix, Moody Simpson Nix, J. Fred Nix, W. Frank Nix, Annette Nix Hosea, Nell Nix and Julian Keith Nix.",
+    status: "Find a Grave #19136586 & 1952/1959 Atlanta Constitution"
+  },
+  "ludie-nix": {
+    branch: "Sims / Nix line · Conyers, Rockdale County",
+    name: "Martha Louise “Ludie” Sims Nix",
+    meta: "February 1, 1881 – March 9, 1959 · Smyrna Presbyterian Campground Cemetery",
+    story: "Wife of Charles “Charlie” Nix and mother of Lt. James Charles Nix. Her March 10, 1959 Atlanta Constitution funeral notice names grandsons Charlie and Fredie Nix of Lithonia alongside Mr. and Mrs. M. C. Corley of Lithonia.",
+    status: "Find a Grave #19136586 & March 10, 1959 Atlanta Constitution"
   },
   theron: {
     branch: "Owen line · documented in oral history",
@@ -108,7 +136,8 @@ const places = {
 };
 
 const sourceByPerson = {
-  graylee: "#kelly-record", ari: "#homecoming", ella: "#owen-names",
+  graylee: "#kelley-resolution", ari: "#kelley-resolution", ella: "#owen-names",
+  newsom: "#owen-ancestry", eunice: "#owen-ancestry", "charlie-nix": "#nix-ancestry", "ludie-nix": "#nix-survivors",
   theron: "#courtship", mickey: "#owen-children", "martha-marie": "#owen-record",
   martha: "#owen-children", james: "#james-nix", olive: "#wright", "papa-red": "#papa-red",
   "james-jr": "#nix-record", "fred-sr": "#nix-record",
