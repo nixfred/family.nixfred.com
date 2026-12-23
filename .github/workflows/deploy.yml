@@ -22,9 +22,14 @@ jobs:
           persist-credentials: false
       - name: Prepare public files
         run: |
-          node --check app.js
-          mkdir dist
-          cp index.html styles.css app.js dist/
+          for file in app.js ratings.js share.js; do node --check "$file"; done
+          node scripts/build.mjs
+      - name: Save the verified site
+        uses: actions/upload-artifact@v4
+        with:
+          name: family-archive
+          path: dist/
+          if-no-files-found: error
       - name: Publish to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -35,14 +40,15 @@ jobs:
           npx --yes wrangler@4.119.0 pages deploy dist --project-name family-nixfred --branch main --commit-hash "$GITHUB_SHA"
       - name: Verify the deployed files on family.nixfred.com
         run: |
-          for file in index.html styles.css app.js; do
-            path="$file"
+          for asset in dist/*; do
+            file="${asset#dist/}"
+            path="${file%.html}"
             if [[ "$file" == index.html ]]; then path=""; fi
             for attempt in {1..12}; do
               if curl -fsS --max-time 12 "https://family.nixfred.com/$path?release=$GITHUB_SHA" -o "$RUNNER_TEMP/live" && cmp -s "dist/$file" "$RUNNER_TEMP/live"; then
                 break
               fi
-              if [[ "$attempt" == 12 ]]; then exit 1; fi
+              if [[ "$attempt" == 12 ]]; then echo "::error::Live content differs for $file"; exit 1; fi
               sleep 5
             done
           done
