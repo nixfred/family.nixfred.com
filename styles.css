@@ -32,7 +32,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: .98; }
 .research-banner a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; white-space: nowrap; border-bottom: 1px solid rgba(255,255,255,.4); }
 .site-header { position: absolute; top: 44px; z-index: 20; display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 1.45rem clamp(1.25rem,4vw,4.5rem); color: var(--cream); }
 .wordmark { display: flex; min-height: 44px; align-items: center; gap: .7rem; text-decoration: none; font-family: var(--serif); font-size: 1.25rem; }
-.wordmark svg { width: 29px; height: 29px; fill: none; stroke: var(--gold); stroke-width: 1.5; }
 .wordmark i, footer i, .closing-mark i { color: var(--gold); font-weight: 400; }
 .site-header nav { display: flex; gap: clamp(1rem,2.4vw,2.8rem); font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
 .site-header nav a { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; text-decoration: none; opacity: .8; transition: opacity .2s; }
@@ -328,7 +327,8 @@ dialog h2 { font-size: clamp(2.5rem,5vw,4.5rem); letter-spacing: -.04em; }
 .site-header nav { margin-left: auto; }
 .hero { min-height: max(665px, calc(96svh - 120px)); padding-top: clamp(3rem, 6vw, 7rem); }
 .version-link, .share-button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 44px; min-height: 44px; flex-shrink: 0; border: 0; cursor: pointer; text-decoration: none; background: transparent; padding: 0; color: inherit; font-size: .88rem; font-weight: 600; }
-.version-link { color: #e4c791; font-variant-numeric: tabular-nums; font-size: .79rem; }
+.version-link { color: #e4c791; font-variant-numeric: tabular-nums; font-size: .9rem; flex-direction: column; gap: .15rem; line-height: 1.25; }
+.version-link small { font-size: .7rem; font-weight: 500; color: var(--cream); text-decoration: underline; text-underline-offset: .18em; }
 .version-link:hover, .share-button:hover { text-decoration: underline; text-underline-offset: .3em; }
 .share-button::before { content: ""; display: block; width: 20px; height: 20px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2'/%3E%3C/svg%3E") center/contain no-repeat; }
 h2 + .share-button { margin-top: .6rem; }
@@ -404,6 +404,12 @@ footer > div:nth-child(2) { flex-wrap: wrap; gap: 0 1.5rem; }
   .site-header .share-button::before { width: 23px; height: 23px; }
   .tribute-mark { gap: .85rem; }
   .versions main > .button { width: 100%; font-size: .7rem; }
+}
+@media (max-width: 365px) {
+  .site-header#top { padding-inline: .5rem; gap: .25rem; }
+  .site-header .wordmark img { width: 24px; height: 24px; }
+  .site-header .wordmark { font-size: 1rem; }
+  .version-link small { font-size: .66rem; }
 }
 .oral-history main { max-width: 58rem; }
 .oral-history .versions-intro a { display: inline-flex; min-height: 44px; align-items: center; max-width: 100%; color: var(--rust-dark); }

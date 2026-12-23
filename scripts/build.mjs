@@ -29,10 +29,11 @@ for (const file of assets) copyFileSync(file, 'dist/' + file);
 for (const page of pages) {
   const current = readFileSync(page, 'utf8');
   const href = page === 'versions.html' ? '#' + version : 'versions.html';
-  const link = '<a class="version-link" href="' + href + '" aria-label="Version history, ' + version + '">' + version + '</a>';
-  const html = current.replace(/<a class="version-link"[^>]*>[^<]*<\/a>/, link);
+  const link = '<a class="version-link" href="' + href + '" aria-label="Version history, ' + version + '"><span>' + version + '</span><small>Version history</small></a>';
+  const html = current.replace(/<a class="version-link"[^>]*>.*?<\/a>/, link);
   const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
   assert.ok(header?.includes(link) && html.match(/class="version-link"/g).length === 1, 'Missing version in ' + page);
+  assert.ok(header.includes('<img src="nixfred-favicon.svg"'), 'Missing visible NixNet icon in ' + page);
   const links = html.split('</head>')[0].match(/<link\b[^>]*>/g) || [];
   for (const icon of Object.keys(icons)) {
     const rel = icon.startsWith('apple') ? 'apple-touch-icon' : 'icon';
