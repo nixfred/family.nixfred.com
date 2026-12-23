@@ -10,7 +10,7 @@ const people = {
     branch: "Abbott / Kelley line · headstone, obituary and oral history",
     name: "Orrie Adeline Abbott Kelley (Ari Dini)",
     meta: "January 17, 1893 – February 14, 1945 · died at age 52",
-    story: "Ella’s oral transcript reads Ari Dini Abbott Kelly; her headstone at Philadelphia Baptist Church Cemetery (#87674277) and Ella’s 2006 obituary record Orrie Adeline Abbott Kelley, daughter of Emery Sylvanus Abbott and Vassie Goddard. Her death on February 14, 1945 explains Ella and Theron’s 1945 return from Montgomery.",
+    story: "Ella’s oral transcript reads Ari Dini Abbott Kelly; her headstone at Philadelphia Baptist Church Cemetery (#87674277) and Ella’s 2006 obituary record Orrie Adeline Abbott Kelley, daughter of Emery Sylvanus Abbott and Vassie Goddard. Her February 1945 funeral notice still lists Mrs. T. F. Owen in Montgomery. Ella remembered coming home to help her father.",
     status: "Corroborated · spelling variant preserved"
   },
   ella: {
@@ -21,10 +21,10 @@ const people = {
     status: "Family testimony · Kelly / Kelley"
   },
   newsom: {
-    branch: "Owen line · Theron’s father",
+    branch: "Owen line · Theron’s likely father",
     name: "Newsom Franklin Owen",
     meta: "February 2, 1880 – June 24, 1981 · lived to 101",
-    story: "Recorded as N. F. Owen, age 70, widowed, living next door to Theron in the 1950 Lithonia census with daughter Myrtice and son-in-law Byron Bullard. Son of Glenn Howard Owen (1849–1903) and Melissa Elizabeth Sims, connecting into five consecutive recorded Owen wills back to Richard Owen (d. 1756, Halifax County, Virginia).",
+    story: "Probably the widowed N. F. Owen, 70, listed immediately after Theron’s family in the 1950 Lithonia census with daughter Myrtice and son-in-law Byron Bullard. Family research suggests Glenn Howard Owen and Melissa Elizabeth Sims were his parents. Earlier connections through five wills await independent checks.",
     status: "1950 census, Find a Grave #206375283 and will chain"
   },
   eunice: {
@@ -38,15 +38,15 @@ const people = {
     branch: "Nix line · Conyers, Rockdale County",
     name: "Charles “Charlie” Nix",
     meta: "August 26, 1879 – April 25, 1950 · Smyrna Presbyterian Campground Cemetery",
-    story: "Born in McDonough, Henry County, son of Jesse Rich Nix (1851–1906) and Henrietta Askew (1853–1926), and grandson of Baptist minister Rev. James Nix (1804–1881). Father of Lt. James Charles Nix, Moody Simpson Nix, J. Fred Nix, W. Frank Nix, Annette Nix Hosea, Nell Nix and Julian Keith Nix.",
+    story: "Family profiles place him in McDonough, Henry County, as the son of Jesse Rich Nix (1851–1906) and Henrietta Askew (1853–1926), and grandson of Baptist minister Rev. James Nix (1804–1881). Father of Lt. James Charles Nix, Moody Simpson Nix, J. Fred Nix, W. Frank Nix, Annette Nix Hosea, Nell Nix and Julian Keith Nix.",
     status: "Find a Grave #19136586 & 1952/1959 Atlanta Constitution"
   },
   "ludie-nix": {
     branch: "Sims / Nix line · Conyers, Rockdale County",
     name: "Martha Louise “Ludie” Sims Nix",
     meta: "February 1, 1881 – March 9, 1959 · Smyrna Presbyterian Campground Cemetery",
-    story: "Wife of Charles “Charlie” Nix and mother of Lt. James Charles Nix. Her March 10, 1959 Atlanta Constitution funeral notice names grandsons Charlie and Fredie Nix of Lithonia alongside Mr. and Mrs. M. C. Corley of Lithonia.",
-    status: "Find a Grave #19136586 & March 10, 1959 Atlanta Constitution"
+    story: "Wife of Charles “Charlie” Nix and mother of Lt. James Charles Nix. The 1959 notice for Lou lists Miss Kate Sims, Charlie and Fredie Nix and Mr. and Mrs. M. C. Corley. A 1945 obituary calls Kate and Mrs. Charlie Nix sisters.",
+    status: "Sims obituary in 1945 and Nix funeral notice in 1959"
   },
   theron: {
     branch: "Owen line · documented in oral history",
@@ -80,8 +80,8 @@ const people = {
     branch: "Nix · Lithonia",
     name: "Lt. James Charles Nix",
     meta: "Father of Freddie Sr. · DeKalb County Police",
-    story: "The 1950 census lists James, his wife Olive and their two sons. James and Officer Wilford Eugene Johnson were killed in the line of duty on Redan Road on September 7, 1952.",
-    status: "Family, census and officer memorial"
+    story: "The 1950 census lists James, his wife Olive and their two sons. James and Officer Wilford Eugene Johnson were killed in the line of duty on Redan Road on September 7, 1952. James led the eight-to-four watch. His fellow officers were asked to serve as his pallbearers.",
+    status: "Family, census, officer memorial and newspaper reports"
   },
   olive: {
     branch: "Nix · Lithonia",
