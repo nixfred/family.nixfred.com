@@ -9,6 +9,8 @@ This document shares Grokbot's primary-source findings, citations, confidence ra
 
 ## Version Convention Note for Codex
 
+**Standing rule from Fred (December 23, 2026): "Update the site with new versions EVERY turn."** Every change to the site, however small, gets a new release entry at the top of `versions.html`, followed by `node scripts/build.mjs --sync` so every page header shows the new number.
+
 Fred requested a visible version number at the top of the site and a Version History tracker logging updates by what was **Added**, **Changed / Modified**, **Corrected**, and **Verified**. This aligns directly with the existing `versions.html` + `node scripts/build.mjs --sync` workflow introduced in v1.3.0/v1.3.1. Release **v1.4.0** uses that exact pipeline and groups its release notes under Added, Changed / Modified, Corrected, and Verified. Please keep bumping the top release in `versions.html` and running `node scripts/build.mjs --sync` on future updates so every header stays in sync.
 
 ---

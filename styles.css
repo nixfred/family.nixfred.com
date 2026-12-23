@@ -423,3 +423,12 @@ footer > div:nth-child(2) { flex-wrap: wrap; gap: 0 1.5rem; }
 .chapter-text p { font: 400 clamp(1.22rem, 2vw, 1.4rem)/1.6 var(--serif); margin: 0; }
 .timestamp { font: 500 .9rem/1 var(--sans); color: var(--rust-dark); }
 .chapter-nav { display: flex; justify-content: space-between; flex-wrap: wrap; font-size: .95rem; color: var(--rust-dark); }
+
+/* v1.5.0 share sheet: device share, copy, Messages, Email and X */
+.share-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* share-options-v15 */
+.share-options .share-native { grid-column: 1 / -1; background: var(--forest); color: var(--cream); }
+.share-options .share-native[hidden] { display: none; }
+.share-options .share-copy { background: none; color: var(--forest); }
+.share-options > *:hover, .share-options > *:focus-visible { background: var(--forest); color: var(--cream); }
+.share-sheet input { min-height: 44px; box-sizing: border-box; }
+@media (max-width: 380px) { .share-options { grid-template-columns: minmax(0, 1fr); } }
