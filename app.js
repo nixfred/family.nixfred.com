@@ -36,10 +36,10 @@ const people = {
   },
   "martha-marie": {
     branch: "Owen → Nix · joining generation",
-    name: "Martha Marie Owen Nix",
+    name: "Marie Owen Nix",
     meta: "Born 1945 · married Fred Nix Sr.",
-    story: "The second of Ella and Theron’s three children, Martha Marie forms the documented bridge between the Owen and Nix family names. Ella described her as ‘one of a kind’ and deeply devoted to family.",
-    status: "Sourced · family memorial archive"
+    story: "Ella calls her second child ‘one of a kind.’ The transcript reads Martha Marie, while the census says Anne Marie. The archive preserves both readings.",
+    status: "Name unresolved · see line 15"
   },
   martha: {
     branch: "Owen / McKoy line · living details limited",
@@ -48,19 +48,40 @@ const people = {
     story: "Ella and Theron’s youngest child married Rev. Bill McKoy and worked for many years with the Decatur–Oxford district of the Methodist Church.",
     status: "Sourced · oral history"
   },
+  james: {
+    branch: "Nix · Lithonia",
+    name: "James C. Nix",
+    meta: "Age 38 in 1950 · County policeman",
+    story: "James heads household 82. The census lists his wife Olive and two sons. A separate record describes a lieutenant of the same name. See the Redan Road account for the evidence.",
+    status: "1950 census · line 14"
+  },
+  olive: {
+    branch: "Nix · Lithonia",
+    name: "Olive Nix",
+    meta: "Age 32 in 1950 · Georgia",
+    story: "Olive appears as James’s wife on line 15. The family confirms that she was Fred’s mother. Her birth surname is still an open question.",
+    status: "1950 census · line 15"
+  },
+  "james-jr": {
+    branch: "Nix · Lithonia",
+    name: "James C. Nix Jr.",
+    meta: "Older son of James C. Nix",
+    story: "The enumerator gave both father and son the same initials. The younger James appears directly above Freddy, with both boys recorded as sons.",
+    status: "1950 census · line 16"
+  },
   "fred-sr": {
-    branch: "Nix line · research threshold",
+    branch: "Nix · Lithonia",
     name: "Fred Nix Sr.",
-    meta: "Married Martha Marie Owen",
-    story: "The public memorial identifies Fred Nix Sr. as Martha Marie Owen’s husband. This is the current documentary threshold for the Nix branch; earlier generations should be added only after family-held names and records anchor the search.",
-    status: "Open research · identity anchor needed"
+    meta: "Son of James and Olive",
+    story: "The family identifies him as the child recorded as Freddy in 1950. The family memorial names Fred Sr. as Marie Owen’s husband.",
+    status: "1950 census · line 17 and family account"
   },
   steward: {
-    branch: "Nix line · present-day steward",
-    name: "Fred Nix Jr.",
-    meta: "Creator of the Ella Owen memorial archive",
-    story: "Fred preserved Ella’s oral history as a browsable memorial with transcript, chapters, people, places, and historical context. For privacy, no further living-person details are included here.",
-    status: "Public authorship · private genealogy omitted"
+    branch: "Nix and Owen · Family archive",
+    name: "Fred Nix",
+    meta: "Creator of the Ella Owen memorial",
+    story: "Fred’s account of preserving the recording identifies Ella as his grandmother. It describes turning a single video into the chapters and transcript used here.",
+    status: "Memorial project history"
   }
 };
 
@@ -76,7 +97,7 @@ const confidenceLabels = {
   high: "High confidence",
   medium: "Medium confidence",
   low: "Low confidence",
-  conflict: "Date conflict"
+  conflict: "Conflict"
 };
 
 function confidenceTag(level, note = "") {
@@ -89,9 +110,26 @@ function confidenceTag(level, note = "") {
 }
 
 document.querySelectorAll("[data-confidence]").forEach(item => {
-  item.appendChild(confidenceTag(item.dataset.confidence, item.dataset.confidenceNote));
+  const tag = confidenceTag(item.dataset.confidence, item.dataset.confidenceNote);
+  if (item.closest(".record")) {
+    const details = document.createElement("details");
+    details.className = "rating";
+    const summary = document.createElement("summary");
+    summary.append(tag, " Why?");
+    details.append(summary, item.dataset.confidenceNote);
+    item.after(details);
+  } else {
+    item.appendChild(tag);
+  }
 });
 
+const sourceByPerson = {
+  graylee: "#kelly-record", ari: "#homecoming", ella: "#owen-record",
+  theron: "#owen-record", mickey: "#owen-record", "martha-marie": "#owen-record",
+  martha: "#owen-record", james: "#nix-record", olive: "#nix-record",
+  "james-jr": "#nix-record", "fred-sr": "#nix-record",
+  steward: "https://ella.nixfred.com/meta/ai-story.html"
+};
 const personDialog = document.querySelector("#person-dialog");
 document.querySelectorAll(".person").forEach(button => {
   button.addEventListener("click", () => {
@@ -105,21 +143,34 @@ document.querySelectorAll(".person").forEach(button => {
     dialogConfidence.className = `confidence-tag confidence-${button.dataset.confidence}`;
     dialogConfidence.textContent = confidenceLabels[button.dataset.confidence];
     dialogConfidence.title = button.dataset.confidenceNote || "";
+    document.querySelector("#dialog-source").href = sourceByPerson[button.dataset.person] || "#sources";
     personDialog.showModal();
   });
 });
 
+document.querySelector("#dialog-source").addEventListener("click", () => personDialog.close());
 document.querySelectorAll("dialog .dialog-close").forEach(button => button.addEventListener("click", () => button.closest("dialog").close()));
 document.querySelectorAll("dialog").forEach(dialog => dialog.addEventListener("click", event => {
   const box = dialog.getBoundingClientRect();
   if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
 }));
 
+document.querySelectorAll(".filter, .time-filter").forEach(filter => {
+  filter.setAttribute("aria-pressed", String(filter.classList.contains("active")));
+  filter.addEventListener("click", () => {
+    filter.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === filter)));
+  });
+});
 document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
   document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
   button.classList.add("active");
   document.querySelectorAll(".person").forEach(person => {
-    person.classList.toggle("filtered", button.dataset.branch !== "all" && !person.classList.contains(button.dataset.branch));
+    person.hidden = button.dataset.branch !== "all" && !person.classList.contains(button.dataset.branch);
+  });
+  document.querySelectorAll(".generation-label").forEach(label => {
+    let card = label.nextElementSibling;
+    while (card?.matches(".person[hidden]")) card = card.nextElementSibling;
+    label.hidden = !card?.matches(".person");
   });
 }));
 

@@ -34,8 +34,8 @@ Codex, Grokbot, and human contributors should pull with rebase before editing an
 
 ## Source policy
 
-The first release uses the public memorial at `ella.nixfred.com` and Ella Kelly Owen's recorded oral history. It does not invent the unknown Nix lineage. Living people are intentionally shown without dates, addresses, or private relationships.
+The archive draws on Ella’s recorded account, family testimony, federal census schedules, newspapers, court records and memorials. Publish only appropriate public information. For living relatives, omit exact birth dates and contact details. Keep tentative kinship separate from established family groups.
 
-The Nix branch should be extended only after family-held identity anchors are supplied: Fred Nix Sr.'s full legal name, approximate birth year and county, and his parents' names.
+See the open searches in [VALIDATION.md](VALIDATION.md) for the current Nix, Owen and Kelly research handoff.
 
 Every genealogical, timeline, place, and source entry carries a visible confidence rating. See `VALIDATION.md` for the evidence ledger, rating rubric, known conflict, and contribution protocol. New material from any contributor—including Grokbot—should include a source URL or record, the exact supporting passage, and a proposed confidence rating before it is published as fact.
