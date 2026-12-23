@@ -37,8 +37,8 @@ const people = {
   "martha-marie": {
     branch: "Owen → Nix · joining generation",
     name: "Marie Owen Nix",
-    meta: "Born 1945 · married Fred Nix Sr.",
-    story: "Ella calls her second child ‘one of a kind.’ The transcript reads Martha Marie, while the census says Anne Marie. The archive preserves both readings.",
+    meta: "Born 1945 · married Freddie Wright Nix Sr.",
+    story: "Ella calls her second child ‘one of a kind.’ The transcript reads Martha Marie, while the census says Anne Marie. Her sons include Thomas Oliver Nix and Freddie Wright Nix Jr.",
     status: "Name unresolved · see line 15"
   },
   martha: {
@@ -59,7 +59,7 @@ const people = {
     branch: "Nix · Lithonia",
     name: "Olive Nix",
     meta: "Age 32 in 1950 · Georgia",
-    story: "Olive appears as James’s wife on line 15. The family confirms that she was Fred’s mother. Her birth surname is still an open question.",
+    story: "Olive appears as James’s wife on line 15. The family confirms that she was Freddie Sr.’s mother. Her birth surname is still an open question.",
     status: "1950 census · line 15"
   },
   "james-jr": {
@@ -71,17 +71,24 @@ const people = {
   },
   "fred-sr": {
     branch: "Nix · Lithonia",
-    name: "Fred Nix Sr.",
+    name: "Freddie Wright Nix Sr.",
     meta: "Son of James and Olive",
-    story: "The family identifies him as the child recorded as Freddy in 1950. The family memorial names Fred Sr. as Marie Owen’s husband.",
+    story: "The family identifies him as the child recorded as Freddy in 1950. He and Marie Owen Nix are the parents of Thomas Oliver Nix and Freddie Wright Nix Jr.",
     status: "1950 census · line 17 and family account"
   },
+  thomas: {
+    branch: "Nix and Owen · Family testimony",
+    name: "Thomas Oliver Nix",
+    meta: "Son of Marie Owen Nix and Freddie Wright Nix Sr.",
+    story: "His brother, Freddie Wright Nix Jr., confirmed their shared parents. Through Marie, the brothers are grandsons of Ella and Theron Owen. Through Freddie Sr., they are grandsons of James and Olive Nix.",
+    status: "Family account · December 2026"
+  },
   steward: {
-    branch: "Nix and Owen · Family archive",
-    name: "Fred Nix",
-    meta: "Creator of the Ella Owen memorial",
-    story: "Fred’s account of preserving the recording identifies Ella as his grandmother. It describes turning a single video into the chapters and transcript used here.",
-    status: "Memorial project history"
+    branch: "Nix and Owen · Family testimony",
+    name: "Freddie Wright Nix Jr.",
+    meta: "Son of Marie Owen Nix and Freddie Wright Nix Sr.",
+    story: "Freddie is Thomas Oliver Nix’s brother. Credited as Fred Nix in the memorial to their grandmother Ella, he preserved her recorded memories for the family.",
+    status: "Family account · December 2026"
   }
 };
 
@@ -128,7 +135,7 @@ const sourceByPerson = {
   theron: "#owen-record", mickey: "#owen-record", "martha-marie": "#owen-record",
   martha: "#owen-record", james: "#nix-record", olive: "#nix-record",
   "james-jr": "#nix-record", "fred-sr": "#nix-record",
-  steward: "https://ella.nixfred.com/meta/ai-story.html"
+  thomas: "#brothers-account", steward: "#brothers-account"
 };
 const personDialog = document.querySelector("#person-dialog");
 document.querySelectorAll(".person").forEach(button => {
