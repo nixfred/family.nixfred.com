@@ -1,0 +1,48 @@
+name: deploy-family
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-family
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Prepare public files
+        run: |
+          node --check app.js
+          mkdir dist
+          cp index.html styles.css app.js dist/
+      - name: Publish to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          : "${CLOUDFLARE_API_TOKEN:?Missing CLOUDFLARE_API_TOKEN}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing CLOUDFLARE_ACCOUNT_ID}"
+          npx --yes wrangler@4.119.0 pages deploy dist --project-name family-nixfred --branch main --commit-hash "$GITHUB_SHA"
+      - name: Verify the deployed files on family.nixfred.com
+        run: |
+          for file in index.html styles.css app.js; do
+            path="$file"
+            if [[ "$file" == index.html ]]; then path=""; fi
+            for attempt in {1..12}; do
+              if curl -fsS --max-time 12 "https://family.nixfred.com/$path?release=$GITHUB_SHA" -o "$RUNNER_TEMP/live" && cmp -s "dist/$file" "$RUNNER_TEMP/live"; then
+                break
+              fi
+              if [[ "$attempt" == 12 ]]; then exit 1; fi
+              sleep 5
+            done
+          done
