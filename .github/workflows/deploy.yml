@@ -5,50 +5,62 @@ on:
     branches: [main]
   workflow_dispatch:
 
-concurrency:
-  group: deploy-family
-  cancel-in-progress: true
-
 permissions:
   contents: read
 
+concurrency:
+  group: deploy-family-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  deploy:
+  build:
+    if: github.repository == 'nixfred/family.nixfred.com' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - name: Prepare public files
+      - name: Test the family archive and build only public files
         run: |
           for file in app.js ratings.js share.js; do node --check "$file"; done
-          node scripts/build.mjs
-      - name: Save the verified site
-        uses: actions/upload-artifact@v4
+          node scripts/build.mjs --sync
+          python3 -m unittest discover -s tests -b
+          git diff --exit-code -- index.html ella.html versions.html
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: family-archive
           path: dist/
           if-no-files-found: error
-      - name: Publish to Cloudflare Pages
+          overwrite: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: family-archive
+          path: dist
+      - name: Confirm the build is still the tip of main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Publish to the existing family Cloudflare Pages project
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          : "${CLOUDFLARE_API_TOKEN:?Missing CLOUDFLARE_API_TOKEN}"
-          : "${CLOUDFLARE_ACCOUNT_ID:?Missing CLOUDFLARE_ACCOUNT_ID}"
-          npx --yes wrangler@4.119.0 pages deploy dist --project-name family-nixfred --branch main --commit-hash "$GITHUB_SHA"
-      - name: Verify the deployed files on family.nixfred.com
-        run: |
-          for asset in dist/*; do
-            file="${asset#dist/}"
-            path="${file%.html}"
-            if [[ "$file" == index.html ]]; then path=""; fi
-            for attempt in {1..12}; do
-              if curl -fsS --max-time 12 "https://family.nixfred.com/$path?release=$GITHUB_SHA" -o "$RUNNER_TEMP/live" && cmp -s "dist/$file" "$RUNNER_TEMP/live"; then
-                break
-              fi
-              if [[ "$attempt" == 12 ]]; then echo "::error::Live content differs for $file"; exit 1; fi
-              sleep 5
-            done
-          done
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo '::error::Connect this repository with scripts/connect-family.py --cloudflare. Both Cloudflare Actions secrets are required.'
+            exit 1
+          fi
+          npx --yes wrangler@4.119.0 pages deploy dist --project-name family-nixfred --branch main --commit-hash "$GITHUB_SHA" --commit-message "Family archive $GITHUB_SHA"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          path: source
+      - name: Verify the exact pages and asset URLs on family.nixfred.com
+        run: python3 source/scripts/verify-live.py --attempts 18

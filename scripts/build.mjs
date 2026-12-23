@@ -20,6 +20,13 @@ const icons = {
 const assets = ['styles.css', 'app.js', 'ratings.js', 'share.js', 'og-share.png', ...Object.keys(icons)];
 const pages = ['index.html', 'versions.html', 'ella.html'];
 const allowed = [...pages, ...assets];
+// Use the same public URL in the HTML and in the deployment check. A new
+// script or stylesheet must never reuse a previous response from the edge.
+const cacheKeys = new Map();
+for (const file of assets.filter(f => /\.(css|js)$/.test(f))) {
+  const hash = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 12);
+  cacheKeys.set(file, file + '?v=' + version.slice(1) + '-' + hash);
+}
 for (const [file, hash] of Object.entries(icons)) {
   assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'), hash, 'Changed NixNet icon ' + file);
 }
@@ -30,7 +37,11 @@ for (const page of pages) {
   const current = readFileSync(page, 'utf8');
   const href = page === 'versions.html' ? '#' + version : 'versions.html';
   const link = '<a class="version-link" href="' + href + '" aria-label="Version history, ' + version + '"><span>' + version + '</span><small>Version history</small></a>';
-  const html = current.replace(/<a class="version-link"[^>]*>.*?<\/a>/, link);
+  const html = current.replace(/<a class="version-link"[^>]*>.*?<\/a>/, link)
+    .replace(/(href|src)="([\w.-]+\.(?:js|css))(?:\?v=[^"]+)?"/g, (tag, attr, file) => {
+      assert.ok(cacheKeys.has(file), 'Unexpected asset ' + file);
+      return attr + '="' + cacheKeys.get(file) + '"';
+    });
   const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
   assert.ok(header?.includes(link) && html.match(/class="version-link"/g).length === 1, 'Missing version in ' + page);
   assert.ok(header.includes('<img src="nixfred-favicon.svg"'), 'Missing visible NixNet icon in ' + page);
@@ -39,7 +50,7 @@ for (const page of pages) {
     const rel = icon.startsWith('apple') ? 'apple-touch-icon' : 'icon';
     assert.ok(links.some(tag => tag.includes('rel="' + rel + '"') && tag.includes('href="' + icon + '"')), 'Missing ' + icon + ' in ' + page);
   }
-  assert.ok(html.includes('src="share.js"'), 'Missing share sheet in ' + page);
+  assert.ok(html.includes('src="' + cacheKeys.get('share.js') + '"'), 'Missing share sheet in ' + page);
   writeFileSync('dist/' + page, html);
   if (process.argv.includes('--sync') && current !== html) writeFileSync(page, html);
 }

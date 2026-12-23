@@ -20,19 +20,40 @@ Then open `http://localhost:4173`.
 
 ## Deployment
 
-Pushes to `main` deploy the repository root to the existing `family-nixfred` Cloudflare Pages project. The repository requires these GitHub Actions secrets:
+Codex and Grokbot both publish by pushing to this repository’s `main`. A merge to main works too. GitHub Actions builds the public files, checks the current commit, deploys to the existing `family-nixfred` Cloudflare Pages project and compares the public pages and assets with the build. A private Forgejo pull mirror follows GitHub main on its own schedule. Direct edits to a pull mirror are disabled.
 
-- `CLOUDFLARE_API_TOKEN`
-- `CLOUDFLARE_ACCOUNT_ID`
+### One-time connection from a trusted machine
 
-The workflow publishes only the allowlisted files in `dist/`. It saves an Actions artifact and compares every deployed file on `family.nixfred.com` against that build. A successful GitHub push alone cannot confirm publication.
+Use a machine on the private network with Python 3.10+, Git, and GitHub CLI signed in to an account allowed to manage this repository’s Actions secrets and run workflows. Review the setup scripts in a fresh checkout of main before supplying credentials. From the repository root run
+
+```bash
+python3 scripts/connect-family.py
+```
+
+The script accepts the following settings through the environment or interactive prompts. Enter tokens only at hidden prompts or through a trusted secret manager. Never send tokens to another contributor, put them in chat, or save them in the checkout.
+
+* `FORGEJO_URL` and `FORGEJO_TOKEN` stay on the trusted machine. Use the private HTTPS origin and a token for the repository owner with user read and repository write access. The script creates a private pull mirror if missing, requests a sync and compares the actual main commits. A new mirror requests a ten-minute interval. Existing active schedules are preserved. If an independent repository already exists the setup stops short of converting or overwriting it.
+* `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` are the only two GitHub Actions secrets. Use a dedicated token with Cloudflare Pages Edit on the hosting account. Before saving missing values, the script checks the existing project, main branch and family domain. It keeps existing secrets unless the owner explicitly runs `--replace-cloudflare`. It then dispatches a fresh deploy on main and waits for the public check. There is no DNS change.
+
+For independent setup or retries use `--forgejo` or `--cloudflare`. If both Cloudflare secrets are already configured in [repository settings](https://github.com/nixfred/family.nixfred.com/settings/secrets/actions), a contributor can also use [Run workflow on main](https://github.com/nixfred/family.nixfred.com/actions/workflows/deploy.yml).
+
+### Check a release
+
+```bash
+git pull --ff-only origin main
+node scripts/build.mjs
+python3 -m unittest discover -s tests -b
+python3 scripts/verify-live.py
+```
+
+The verifier checks the actual visitor URLs including script and stylesheet cache keys. A successful build alone cannot confirm publication. From the private network, compare `git ls-remote forgejo refs/heads/main` with `git rev-parse origin/main` after the pull interval, or use `python3 scripts/connect-family.py --forgejo` to request an immediate pull and verify both commits.
 
 ## Required on every archive update
 
 1. Update the site, evidence ledger and shared VERSION history together. Follow Grokbot’s current numbering and layout when available. The original build uses the first release in `versions.html` and `node scripts/build.mjs --sync` to update headers. Check the latest shared files before editing. Keep older entries in order.
 2. Every published page must include the original NixNet SVG, ICO, 32 px PNG and Apple touch icon. Use the [locked brand files](https://github.com/nixfred/nixfredOS/tree/1612724bedc05bd140fe2692ed3b9b5233f611d3/brand) unchanged. The build checks the icon references and file hashes. Add new public pages to the build list.
 3. Test mobile layouts and links. Push the standalone archive to GitHub main, synchronize Forgejo and verify the same commit on both. Check the Pages deployment, the version in the header at [family.nixfred.com](https://family.nixfred.com/) and the latest [history entry](https://family.nixfred.com/versions). Report each unverified destination separately.
-4. Run `python3 scripts/sync-forgejo.py --create` on a trusted machine with access to Forgejo and GitHub. Set `FORGEJO_URL` to the HTTPS origin and supply `FORGEJO_TOKEN` via a secure environment binding. If the repository is absent, this provisions a private pull mirror that follows the public GitHub repo. For subsequent checks omit `--create`. An existing independent private repo is preserved and uses the matching HTTPS `forgejo` Git remote with its own credential helper. Do not commit credentials or private network details.
+4. If Forgejo is an independent private repository, the owner can run `python3 scripts/sync-forgejo.py` on the private network for a one-time fast-forward push. This requires the matching HTTPS `forgejo` Git remote and its credential helper. It does not enable recurring pulls.
 
 The responsive layout is checked at 320, 390, 768, and 1024 pixels. Phone and tablet layouts must not introduce document-level horizontal scrolling, and visible controls must retain at least a 44×44 pixel touch target.
 
