@@ -9,14 +9,19 @@
     <h2 id="share-heading"></h2>
     <input type="text" readonly aria-label="Link to share">
     <div class="share-options">
-      <button type="button" autofocus>Copy link</button>
-      <a class="share-sms">Text</a>
+      <button type="button" class="share-native" hidden>Share with your device</button>
+      <button type="button" class="share-copy" autofocus>Copy link</button>
+      <a class="share-sms">Messages</a>
       <a class="share-email">Email</a>
+      <a class="share-x" target="_blank" rel="noopener">X</a>
     </div>
     <p role="status" aria-live="polite"></p>`;
   document.body.append(sheet);
   const address = sheet.querySelector("input");
   const status = sheet.querySelector('[role="status"]');
+  const nativeButton = sheet.querySelector(".share-native");
+  let current = { title: document.title, url: canonical, text: "" };
+
   sheet.querySelector(".dialog-close").addEventListener("click", () => sheet.close());
   sheet.addEventListener("click", event => {
     const box = sheet.getBoundingClientRect();
@@ -24,10 +29,11 @@
         event.clientY < box.top || event.clientY > box.bottom)) sheet.close();
   });
   address.addEventListener("click", () => address.select());
-  sheet.querySelector(".share-options button").addEventListener("click", async () => {
+
+  sheet.querySelector(".share-copy").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(address.value);
-      status.textContent = "Link copied.";
+      status.textContent = "Copied";
     } catch {
       address.focus();
       address.select();
@@ -35,19 +41,22 @@
     }
   });
 
-  async function shareLink(button) {
-    const url = new URL(canonical);
-    url.hash = button.dataset.share;
-    const title = button.dataset.title || document.title;
-    const data = { title, url: url.href };
+  nativeButton.addEventListener("click", async () => {
     try {
-      if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
-        await navigator.share(data);
-        return;
-      }
+      await navigator.share({ title: current.title, text: current.text, url: current.url });
+      sheet.close();
     } catch (error) {
-      if (error.name === "AbortError") return;
+      if (error.name !== "AbortError") status.textContent = "Device sharing is unavailable. Copy the link instead.";
     }
+  });
+
+  function shareLink(button) {
+    const url = new URL(canonical);
+    if (button.dataset.share) url.hash = button.dataset.share;
+    const title = button.dataset.title || document.title;
+    const text = document.querySelector('meta[name="description"]')?.content || title;
+    current = { title, url: url.href, text };
+
     sheet.querySelector("h2").textContent = title;
     address.value = url.href;
     const body = encodeURIComponent(title + "\n" + url.href);
@@ -55,6 +64,9 @@
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     sheet.querySelector(".share-sms").href = (ios ? "sms:&body=" : "sms:?body=") + body;
     sheet.querySelector(".share-email").href = "mailto:?subject=" + encodeURIComponent(title) + "&body=" + body;
+    sheet.querySelector(".share-x").href = "https://x.com/intent/tweet?text=" + encodeURIComponent(title) + "&url=" + encodeURIComponent(url.href);
+    const nativeData = { title, url: url.href };
+    nativeButton.hidden = !(navigator.share && (!navigator.canShare || navigator.canShare(nativeData)));
     status.textContent = "";
     sheet.showModal();
   }

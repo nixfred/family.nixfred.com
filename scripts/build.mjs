@@ -17,7 +17,7 @@ const icons = {
   'nixfred-favicon.svg': 'fbe232de948ee25b5c1b3701bb6779e608578b1db8b2d7102cc4b050439f67b0',
   'apple-touch-icon.png': '326e2ed4e379b62193987f19d98d35d333d4ef21b578de847b74bd077a5356d2'
 };
-const assets = ['styles.css', 'app.js', 'ratings.js', 'share.js', ...Object.keys(icons)];
+const assets = ['styles.css', 'app.js', 'ratings.js', 'share.js', 'og-share.png', ...Object.keys(icons)];
 const pages = ['index.html', 'versions.html', 'ella.html'];
 const allowed = [...pages, ...assets];
 for (const [file, hash] of Object.entries(icons)) {
