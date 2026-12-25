@@ -15,9 +15,9 @@ const people = {
   },
   ella: {
     branch: "Kelly → Owen · primary narrator",
-    name: "Ella Vasti Owen",
+    name: "Ella Vastie Owen",
     meta: "December 7, 1914 – September 25, 2006",
-    story: "Her daughter Marie wrote Ella Vasti Kelley. The memorial spells her maiden name Kelly. In her recording Ella tells the story of teaching, raising three children, caring for her siblings and helping to build a church.",
+    story: "Her daughter Marie corrected Ella’s middle name to Vastie on December 25, 2026; Marie’s earlier note spells it Vasti. The memorial spells her maiden name Kelly. In her recording Ella tells the story of teaching, raising three children, caring for her siblings and helping to build a church.",
     status: "Family testimony · Kelly / Kelley"
   },
   newsom: {
